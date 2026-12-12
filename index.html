@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d0c"><meta name="description" content="CleanBrowse — a private browsing dashboard.">
+<title>CleanBrowse — Private Browsing Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#"><span class="mark">▥</span><span>clean<span class="light">browse</span><small>PRIVATE WEB SPACE</small></span></a>
+<div class="nav-label">WORKSPACE</div>
+<nav>
+<button class="nav active" data-view="home">⌂ <span>Overview</span></button>
+<button class="nav" data-view="bookmarks">◇ <span>Bookmarks</span><b id="bookmark-count">0</b></button>
+<button class="nav" data-view="history">◷ <span>History</span></button>
+<button class="nav" data-view="privacy">⬡ <span>Privacy center</span></button>
+</nav>
+<div class="side-bottom"><div class="status"><i></i><span><b>Local mode</b><small>Your data stays on this device</small></span></div><button class="nav" data-view="settings">⚙ <span>Settings</span></button><small class="version">CLEANBROWSE · v0.1.0</small></div>
+</aside>
+<main>
+<header class="topbar"><button id="menu" class="menu">☰</button><div class="crumb">WORKSPACE <span>/</span> <b id="section-name">OVERVIEW</b></div><div class="session"><i></i> PRIVATE SESSION <span class="avatar">CB</span></div></header>
+<section class="view active" id="view-home">
+<div class="welcome"><div><div class="eyebrow"><i></i> YOUR PERSONAL WEB SPACE</div><h1>Browse with <em>clarity.</em></h1><p>A quieter place to start your time on the web.</p></div><span id="today" class="date"></span></div>
+<div class="search-panel"><div class="panel-meta"><span class="eyebrow">QUICK ACCESS</span><span>01 / LAUNCH</span></div><form id="url-form"><span class="search-icon">⌕</span><input id="url" placeholder="Enter a website or search the web..." autocomplete="url" autocapitalize="off"><button type="submit">Go <b>↗</b></button></form><div class="search-foot"><span>↳ Opens in a new Safari tab</span><span>HTTPS preferred</span></div></div>
+<div class="section-head"><div><span class="eyebrow">YOUR SHORTCUTS</span><h2>Quick links</h2></div><button class="link-button" id="add-shortcut">＋ Add bookmark</button></div>
+<div class="quick-grid">
+<button class="quick" data-url="https://www.google.com" data-title="Google"><i>G</i><span><b>Google</b><small>Search</small></span><strong>↗</strong></button>
+<button class="quick" data-url="https://www.youtube.com" data-title="YouTube"><i class="yt">▶</i><span><b>YouTube</b><small>Video</small></span><strong>↗</strong></button>
+<button class="quick" data-url="https://www.wikipedia.org" data-title="Wikipedia"><i>W</i><span><b>Wikipedia</b><small>Knowledge</small></span><strong>↗</strong></button>
+<button class="quick" data-url="https://www.reddit.com" data-title="Reddit"><i class="rd">r</i><span><b>Reddit</b><small>Community</small></span><strong>↗</strong></button>
+</div>
+<div class="bottom-grid"><section class="panel"><div class="section-head compact"><div><span class="eyebrow">RECENT ACTIVITY</span><h2>Recently opened</h2></div><button class="link-button" data-goto="history">View all →</button></div><div id="recent-list" class="activity"><div class="empty">Your recent websites will appear here.</div></div></section>
+<section class="privacy-card"><div class="orbit">✳</div><span class="eyebrow">PRIVACY BY DESIGN</span><h2>Your space.<br><em>Your rules.</em></h2><p>Manage your shortcuts and browsing records in one simple place.</p><button class="outline" data-goto="privacy">Explore privacy center →</button></section></div>
+</section>
+<section class="view" id="view-bookmarks"><div class="page-head"><span class="eyebrow">YOUR SAVED WEB</span><h1>Bookmarks<span>.</span></h1><p>Keep your favourite places one tap away.</p></div><div class="toolbar"><input id="bookmark-search" placeholder="Filter bookmarks..."><button class="primary" id="add-bookmark">＋ Add bookmark</button></div><div class="bookmark-grid" id="bookmark-list"></div></section>
+<section class="view" id="view-history"><div class="page-head"><span class="eyebrow">YOUR RECENT ACTIVITY</span><h1>History<span>.</span></h1><p>A local record of websites launched from CleanBrowse.</p></div><div class="toolbar"><input id="history-search" placeholder="Search history..."><button class="quiet" id="clear-history">Clear history</button></div><section class="panel"><div class="activity" id="history-list"></div></section></section>
+<section class="view" id="view-privacy"><div class="page-head"><span class="eyebrow">CONTROL YOUR DIGITAL FOOTPRINT</span><h1>Privacy center<span>.</span></h1><p>A transparent overview of the privacy tools in this version.</p></div>
+<div class="notice"><b>ⓘ &nbsp;Important: how CleanBrowse works</b><p>CleanBrowse is currently a website launcher and personal dashboard. Websites open in Safari. This webpage cannot inspect or block ads, trackers, pop-ups or network requests inside Safari.</p></div>
+<div class="panel settings">
+<div class="setting"><div><b>HTTPS preference</b><p>Plain domains are upgraded to HTTPS when launched.</p></div><span class="pill on">ON</span></div>
+<div class="setting"><div><b>Local browsing history</b><p>Launch records are stored in this browser's local storage.</p></div><span class="pill on">ON</span></div>
+<div class="setting"><div><b>Third-party tracker blocking</b><p>Requires a Safari content blocker or browser-level solution.</p></div><span class="pill off">NOT ACTIVE</span></div>
+<div class="setting"><div><b>Pop-up blocking</b><p>This webpage cannot change Safari's pop-up settings.</p></div><span class="pill off">NOT ACTIVE</span></div></div></section>
+<section class="view" id="view-settings"><div class="page-head"><span class="eyebrow">MAKE IT YOURS</span><h1>Settings<span>.</span></h1><p>Manage your CleanBrowse experience.</p></div><div class="panel settings">
+<div class="setting"><div><b>Search engine</b><p>Choose the provider used for text queries.</p></div><select id="engine"><option value="google">Google</option><option value="bing">Bing</option><option value="duckduckgo">DuckDuckGo</option></select></div>
+<div class="setting"><div><b>Open websites</b><p>Website links launch in a new Safari tab.</p></div><span class="pill on">SAFARI</span></div>
+<div class="setting"><div><b>Local data</b><p>Clear bookmarks and history on this device.</p></div><button class="quiet" id="clear-data">Clear local data</button></div></div></section>
+<footer>© 2026 CLEANBROWSE <span>LESS NOISE. MORE FOCUS.</span></footer>
+</main></div>
+<dialog id="bookmark-dialog"><form id="bookmark-form"><div class="dialog-head"><div><span class="eyebrow">SAVE FOR LATER</span><h2>New bookmark</h2></div><button type="button" id="close-dialog" class="close">×</button></div><label for="bookmark-title">Name</label><input id="bookmark-title" required maxlength="50" placeholder="e.g. Design inspiration"><label for="bookmark-url">Website URL</label><input id="bookmark-url" required placeholder="https://example.com"><div class="dialog-actions"><button type="button" class="quiet" id="cancel-dialog">Cancel</button><button class="primary" type="submit">Save bookmark</button></div></form></dialog>
+<div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
